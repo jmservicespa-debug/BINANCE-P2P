@@ -1,5 +1,6 @@
 import { ADVISORS, FLYERS, ORIGINS, ROUTES, amountNum, convert, fmt, rateNum, usdtNum } from './rutas.js?v=89';
 import { esc, flag, flags } from './ui.js?v=89';
+import { decorarFlyer, estiloNavidad } from './navidad.js?v=89';
 import { BRL_BRAKE, GOLD_URL, USDT_BRL_URL, USDT_COP_URL, USDT_URL, brlPerClp, clpPerCop, marketClVe, parseCriptoYa, parseGold, usdtBrlRef, usdtCopRef, usdtCopBid, marketCoins, USDT_VES_URL, vesExchanges, vitaPrice, brlExchanges, pickExchange, brlPrice, cyFetch, eurMarket, clpEur, vitaSellClp, USDT_PEN_URL, USDT_USD_URL, USD_RANGE, PEN_RANGE, exchangesIn, CLP_RANGE, COP_RANGE, BRL_RANGE } from './criptoya.js?v=89';
 
 const $ = (id) => document.getElementById(id);
@@ -445,7 +446,7 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.onclick = async () => 
 
 async function drawFlyers() {
   renderStatusText();
-  try { await document.fonts.load('800 60px Montserrat'); } catch { /* usa la letra de respaldo */ }
+  try { await Promise.all(['800 60px Montserrat', 'italic 600 34px "Playfair Display"'].map((f) => document.fonts.load(f))); } catch { /* usa la letra de respaldo */ }
   for (const [k, f] of Object.entries(FLYERS)) {
     let img;
     try { img = await loadImg(f.file); } catch { $('fly-' + k).alt = 'No se pudo cargar la plantilla'; continue; }
@@ -465,6 +466,7 @@ async function drawFlyers() {
       do { g.font = `800 ${size}px Montserrat, sans-serif`; size -= 2; } while (g.measureText(text).width > f.maxW && size > 20);
       g.fillText(text, cx, cy + 3);
     }
+    decorarFlyer(g, 1080, 1080, k, estiloNavidad());
     const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
     flyerBlobs[k] = blob;
     $('fly-' + k).src = URL.createObjectURL(blob);
@@ -477,7 +479,7 @@ const CALC_AMOUNTS = [10000, 20000, 30000, 40000, 50000, 60000, 70000, 80000, 90
 async function drawCalcCoVe() {
   const rate = statusOf('co-ve') === 'on' ? rateNum(saved.rates['co-ve']) : null;
   if (!rate) { $('fly-TCOVE').removeAttribute('src'); $('fly-TCOVE').alt = 'Activa y publica la tasa Colombia → Venezuela para generar la calculadora.'; delete flyerBlobs.TCOVE; return; }
-  try { await Promise.all(['800 60px Inter', '600 30px Inter', '400 40px Michroma'].map((f) => document.fonts.load(f))); } catch { /* letra de respaldo */ }
+  try { await Promise.all(['800 60px Inter', '600 30px Inter', '400 40px Michroma', 'italic 600 38px "Playfair Display"'].map((f) => document.fonts.load(f))); } catch { /* letra de respaldo */ }
   const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
   const F = (w, px) => `${w} ${px}px Inter, Montserrat, sans-serif`;
@@ -534,6 +536,7 @@ async function drawCalcCoVe() {
   g.fillStyle = '#2A1200'; g.font = F(800, 36); g.fillText('Cotiza cualquier monto en jmcambios.cl', W / 2, H - 186);
   g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(0, H - 100, W, 100);
   g.fillStyle = '#fff'; g.font = F(700, 28); g.fillText('WhatsApp +56 9 3352 9706 · +56 9 3363 8659', W / 2, H - 40);
+  decorarFlyer(g, W, H, 'TCOVE', estiloNavidad());
   const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
   flyerBlobs.TCOVE = blob;
   $('fly-TCOVE').src = URL.createObjectURL(blob);
@@ -1101,7 +1104,7 @@ const brVeText = () => `🇧🇷➡️🇻🇪💱\nEnvío de Brasil a Venezuela
 async function drawBrVe(rateTxt) {
   if (!rateNum(rateTxt)) return;
   if (!$('estado-BRVE').value.trim()) $('estado-BRVE').value = brVeText();
-  try { await document.fonts.load('800 60px Montserrat'); } catch { /* letra de respaldo */ }
+  try { await Promise.all(['800 60px Montserrat', 'italic 600 34px "Playfair Display"'].map((f) => document.fonts.load(f))); } catch { /* letra de respaldo */ }
   let img;
   try { img = await loadImg('/assets/flyer-brasil.png?v=89'); } catch { $('fly-BRVE').alt = 'No se pudo cargar la plantilla'; return; }
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1080;
@@ -1112,6 +1115,7 @@ async function drawBrVe(rateTxt) {
   let size = 96;
   do { g.font = `800 ${size}px Montserrat, sans-serif`; size -= 2; } while (g.measureText(text).width > 440 && size > 20);
   g.fillText(text, 540, 703);
+  decorarFlyer(g, 1080, 1080, 'BRVE', estiloNavidad());
   const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
   flyerBlobs.BRVE = blob;
   $('fly-BRVE').src = URL.createObjectURL(blob);

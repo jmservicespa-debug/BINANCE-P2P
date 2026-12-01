@@ -1,3 +1,5 @@
+import { aplicarNavidadWeb } from './navidad.js?v=89';
+
 // Indicador "Atendiendo ahora" según la hora de Chile (lunes a domingo, 10:00 a 22:30).
 function update() {
   const parts = new Intl.DateTimeFormat('es-CL', { timeZone: 'America/Santiago', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
@@ -13,3 +15,5 @@ function update() {
 }
 update();
 setInterval(update, 60000);
+
+aplicarNavidadWeb();
