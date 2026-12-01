@@ -691,26 +691,61 @@ html { overflow-x: clip }
 
 /* ------------------------------------------------------------ Navidad (js/navidad.js; solo 1 dic – 6 ene) */
 .navidad .card.cot { border-top: 2px solid #E2B95A }
-.nv-colgantes { position: absolute; top: -2px; right: 22px; pointer-events: none; overflow: visible; z-index: 2 }
-.nv-colgantes .nv-e { transform-box: fill-box; transform-origin: 50% 0; animation: nv-mece 5s ease-in-out infinite alternate; animation-delay: var(--d) }
-@keyframes nv-mece { from { rotate: -2.5deg } to { rotate: 2.5deg } }
-.nv-chispas { position: absolute; inset: 0; pointer-events: none; z-index: 0 }
-.nv-chispas i { position: absolute; display: block; line-height: 0; filter: drop-shadow(0 0 4px rgba(242,193,78,.8)); animation: nv-brilla 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .6s) }
-.nv-chispas i:nth-child(1) { top: 40px; left: 46% }
-.nv-chispas i:nth-child(2) { top: 96px; left: 50% }
-.nv-chispas i:nth-child(3) { top: 22px; right: 4px }
-.nv-chispas i:nth-child(4) { top: 250px; left: 47% }
-.nv-chispas i:nth-child(5) { top: 70px; left: 2px }
-@keyframes nv-brilla { 0%, 100% { opacity: .35; scale: .8 } 50% { opacity: 1; scale: 1.1 } }
+/* Gorros de Santa */
+.navidad .topbar .brand .mark { position: relative; overflow: visible }
+.nv-gorro { position: absolute; pointer-events: none; overflow: visible; filter: drop-shadow(0 2px 2px rgba(40,0,20,.25)) }
+.topbar .mark .nv-gorro { top: -15px; left: -7px; rotate: -18deg }
+.wa-float .nv-gorro-wa { top: -19px; left: 2px; rotate: -16deg }
+.navidad .dest-links .fl { position: relative; overflow: visible }
+.nv-gorro-fl { top: -12px; left: -7px; rotate: -20deg }
+/* Cinta y guirnalda */
 .nv-cinta { margin-inline: calc(50% - 50vw); display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 14px; background: linear-gradient(90deg, #3E0F4C, #531463 50%, #3E0F4C);
-  border-bottom: 1px solid #C9963A; color: #F7E3B0; font: 500 14px/1.3 Inter, system-ui, sans-serif; text-align: center; position: relative; z-index: 39 }
+  color: #F7E3B0; font: 500 14px/1.3 Inter, system-ui, sans-serif; text-align: center; position: relative; z-index: 39 }
 .nv-cinta em { font: italic 600 17px "Playfair Display", Georgia, serif; color: #F2C14E; letter-spacing: .2px }
 .nv-cinta i { line-height: 0; filter: drop-shadow(0 0 3px rgba(242,193,78,.7)) }
-.navidad-marco .card.cot { border: 1px solid #E2B95A; box-shadow: 0 0 0 4px #fff, 0 0 0 5px rgba(226,185,90,.55), 0 24px 60px rgba(22,17,29,.08) }
+.nv-guirnalda { margin-inline: calc(50% - 50vw); height: 38px; margin-top: -10px; margin-bottom: -26px; position: relative; z-index: 38; pointer-events: none;
+  background-repeat: repeat-x; background-size: auto 38px; filter: drop-shadow(0 3px 3px rgba(20,40,25,.25)) }
+.nv-guirnalda i { position: absolute; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: var(--c);
+  box-shadow: 0 0 6px 2px var(--c), inset -1px -1px 0 rgba(0,0,0,.15); animation: nv-luz 2.4s ease-in-out infinite; animation-delay: var(--d) }
+@keyframes nv-luz { 0%, 100% { opacity: 1 } 50% { opacity: .45 } }
+/* Ramita del cuadro de cotización */
+.nv-rama { position: absolute; top: -12px; right: -10px; pointer-events: none; overflow: visible; z-index: 2; filter: drop-shadow(0 3px 3px rgba(20,30,20,.18)) }
+.nv-rama .nv-e { transform-box: fill-box; transform-origin: 50% 0; animation: nv-mece 5s ease-in-out infinite alternate; animation-delay: var(--d) }
+@keyframes nv-mece { from { rotate: -3deg } to { rotate: 3deg } }
+/* Portada: destellos y copos */
+.nv-chispas { position: absolute; inset: 0; pointer-events: none; z-index: 0 }
+.nv-chispas i, .nv-chispas b { position: absolute; display: block; line-height: 0 }
+.nv-chispas i { filter: drop-shadow(0 0 4px rgba(242,193,78,.8)); animation: nv-brilla 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .6s) }
+.nv-chispas i:nth-child(1) { top: 40px; left: 46% } .nv-chispas i:nth-child(2) { top: 96px; left: 50% } .nv-chispas i:nth-child(3) { top: 22px; right: 4px }
+.nv-chispas i:nth-child(4) { top: 250px; left: 47% } .nv-chispas i:nth-child(5) { top: 70px; left: 2px }
+.nv-chispas b { opacity: .55; animation: nv-gira 18s linear infinite }
+.nv-chispas b:nth-of-type(1) { top: 150px; left: 44% } .nv-chispas b:nth-of-type(2) { top: 330px; left: 49% } .nv-chispas b:nth-of-type(3) { top: 8px; left: 30% }
+@keyframes nv-brilla { 0%, 100% { opacity: .35; scale: .8 } 50% { opacity: 1; scale: 1.1 } }
+@keyframes nv-gira { to { rotate: 360deg } }
+/* Nieve en las franjas moradas */
+.nv-nieve { position: absolute; inset: 0 -100vmax; z-index: -1; pointer-events: none; overflow: hidden }
+.nv-nieve i { position: absolute; inset: -240px 0 0; animation: nv-cae 14s linear infinite;
+  background-image: radial-gradient(2.5px 2.5px at 20px 30px, #fff 50%, transparent 52%), radial-gradient(2px 2px at 120px 90px, #fff 50%, transparent 52%),
+    radial-gradient(3px 3px at 200px 160px, rgba(255,255,255,.9) 50%, transparent 52%), radial-gradient(1.6px 1.6px at 70px 200px, #fff 50%, transparent 52%),
+    radial-gradient(2.2px 2.2px at 170px 20px, rgba(255,255,255,.8) 50%, transparent 52%);
+  background-size: 240px 240px; opacity: .8 }
+.nv-nieve i + i { animation-duration: 22s; background-size: 340px 340px; opacity: .5; translate: 60px 0 }
+@keyframes nv-cae { to { transform: translateY(240px) } }
+/* Pasos "Así de fácil" como esferas */
+.navidad body.tema-fintech .band .how i, .navidad .how i { position: relative; background: radial-gradient(circle at 32% 30%, #B07AD6, #5E1B73 55%, #2A0834); color: #FFE3A0; box-shadow: 0 4px 10px rgba(60,10,70,.3) }
+.navidad .how i::before { content: ""; position: absolute; top: -6px; left: 50%; width: 10px; height: 6px; margin-left: -5px; border-radius: 2px; background: linear-gradient(90deg, #9C7425, #FBE3A0, #9C7425) }
+.navidad .how i::after { content: ""; position: absolute; top: -11px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border: 1.5px solid #C9963A; border-radius: 50%; border-bottom-color: transparent }
+/* La nieve pasa por detrás de las tarjetas moradas, no sobre el texto */
+.navidad body.tema-fintech .band.dark .why div { background: #522066 }
+/* Pinos nevados antes del pie */
+.nv-pinos { margin-inline: calc(50% - 50vw); height: 120px; margin-top: 24px; margin-bottom: -2px; position: relative; z-index: 1; pointer-events: none; line-height: 0 }
+.nv-pinos svg { width: 100%; height: 100% }
+.nv-estrella { filter: drop-shadow(0 0 6px rgba(242,193,78,.9)); animation: nv-brilla 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center }
 @media (max-width: 760px) {
-  .nv-chispas i:nth-child(1), .nv-chispas i:nth-child(2), .nv-chispas i:nth-child(4) { display: none }
-  .nv-cinta { font-size: 12.5px; gap: 6px; padding: 7px 10px }
-  .nv-cinta em { font-size: 15px }
-  .nv-colgantes { right: 10px; width: 100px; height: 70px }
+  .nv-chispas i:nth-child(1), .nv-chispas i:nth-child(2), .nv-chispas i:nth-child(4), .nv-chispas b:nth-of-type(1), .nv-chispas b:nth-of-type(2) { display: none }
+  .nv-cinta { font-size: 12.5px; gap: 6px; padding: 7px 10px } .nv-cinta em { font-size: 15px }
+  .nv-rama { width: 132px; height: 68px; top: 4px; right: -4px }
+  .nv-guirnalda { margin-bottom: -4px }
+  .nv-pinos { height: 80px }
 }
-@media (prefers-reduced-motion: reduce) { .nv-colgantes .nv-e, .nv-chispas i { animation: none } }
+@media (prefers-reduced-motion: reduce) { .nv-rama .nv-e, .nv-chispas i, .nv-chispas b, .nv-guirnalda i, .nv-nieve i, .nv-estrella { animation: none } }

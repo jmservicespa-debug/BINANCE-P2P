@@ -1,6 +1,6 @@
 import { ADVISORS, FLYERS, ORIGINS, ROUTES, amountNum, convert, fmt, rateNum, usdtNum } from './rutas.js?v=89';
 import { esc, flag, flags } from './ui.js?v=89';
-import { decorarFlyer, estiloNavidad } from './navidad.js?v=89';
+import { decorarFlyer } from './navidad.js?v=89';
 import { BRL_BRAKE, GOLD_URL, USDT_BRL_URL, USDT_COP_URL, USDT_URL, brlPerClp, clpPerCop, marketClVe, parseCriptoYa, parseGold, usdtBrlRef, usdtCopRef, usdtCopBid, marketCoins, USDT_VES_URL, vesExchanges, vitaPrice, brlExchanges, pickExchange, brlPrice, cyFetch, eurMarket, clpEur, vitaSellClp, USDT_PEN_URL, USDT_USD_URL, USD_RANGE, PEN_RANGE, exchangesIn, CLP_RANGE, COP_RANGE, BRL_RANGE } from './criptoya.js?v=89';
 
 const $ = (id) => document.getElementById(id);
@@ -466,7 +466,7 @@ async function drawFlyers() {
       do { g.font = `800 ${size}px Montserrat, sans-serif`; size -= 2; } while (g.measureText(text).width > f.maxW && size > 20);
       g.fillText(text, cx, cy + 3);
     }
-    decorarFlyer(g, 1080, 1080, k, estiloNavidad());
+    decorarFlyer(g, 1080, 1080, k);
     const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
     flyerBlobs[k] = blob;
     $('fly-' + k).src = URL.createObjectURL(blob);
@@ -536,7 +536,7 @@ async function drawCalcCoVe() {
   g.fillStyle = '#2A1200'; g.font = F(800, 36); g.fillText('Cotiza cualquier monto en jmcambios.cl', W / 2, H - 186);
   g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(0, H - 100, W, 100);
   g.fillStyle = '#fff'; g.font = F(700, 28); g.fillText('WhatsApp +56 9 3352 9706 · +56 9 3363 8659', W / 2, H - 40);
-  decorarFlyer(g, W, H, 'TCOVE', estiloNavidad());
+  decorarFlyer(g, W, H, 'TCOVE');
   const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
   flyerBlobs.TCOVE = blob;
   $('fly-TCOVE').src = URL.createObjectURL(blob);
@@ -1115,7 +1115,7 @@ async function drawBrVe(rateTxt) {
   let size = 96;
   do { g.font = `800 ${size}px Montserrat, sans-serif`; size -= 2; } while (g.measureText(text).width > 440 && size > 20);
   g.fillText(text, 540, 703);
-  decorarFlyer(g, 1080, 1080, 'BRVE', estiloNavidad());
+  decorarFlyer(g, 1080, 1080, 'BRVE');
   const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
   flyerBlobs.BRVE = blob;
   $('fly-BRVE').src = URL.createObjectURL(blob);
