@@ -1,4 +1,4 @@
-import { aplicarNavidadWeb } from './navidad.js?v=89';
+import { aplicarNavidadWeb } from './navidad.js?v=90';
 
 // Indicador "Atendiendo ahora" según la hora de Chile (lunes a domingo, 10:00 a 22:30).
 function update() {
